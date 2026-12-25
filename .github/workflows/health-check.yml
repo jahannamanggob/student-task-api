@@ -1,0 +1,33 @@
+
+name: API Deployment Health Check
+
+on:
+  workflow_run:
+    workflows: ["Student Task API CI/CD"]
+    types:
+      - completed
+    branches:
+      - main
+
+jobs:
+  health-check:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Wait for deployment
+        run: sleep 90
+
+      - name: Check live API
+        run: |
+          for i in {1..10}; do
+            if curl --fail --silent \
+              https://student-task-api-hbpb.onrender.com/; then
+              echo "API health check passed!"
+              exit 0
+            fi
+            echo "API is not ready. Retrying..."
+            sleep 30
+          done
+          echo "API health check failed."
+          exit 1
