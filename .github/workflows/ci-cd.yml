@@ -29,6 +29,21 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
+      - name: Build validation
+        run: |
+          python -m compileall app
+
       - name: Run automated tests
         run: |
           python -m pytest -v
+
+      - name: Create deployment package
+        run: |
+          zip -r student-task-api.zip app tests requirements.txt README.md
+
+      - name: Upload deployment artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: student-task-api
+          path: student-task-api.zip
+          retention-days: 7
