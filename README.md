@@ -194,3 +194,49 @@ python -m pytest -v
 - **SQLAlchemy:** Used to communicate with the SQLite database using Python objects.
 - **Pytest:** Used to verify that the API endpoints work correctly.
 - **RESTful Design:** Uses standard HTTP methods such as GET, POST, PUT, and DELETE.
+
+
+## CI/CD Pipeline
+
+### Tools Used
+- Git and GitHub – Source code management.
+- GitHub Actions – Automated testing and CI.
+- Render – Cloud hosting and automatic deployment.
+- FastAPI – REST API framework.
+- Pytest – Automated testing.
+
+### Deployment URL
+https://student-task-api-hbpb.onrender.com
+
+### API Documentation
+https://student-task-api-hbpb.onrender.com/docs
+
+### CI/CD Workflow
+1. Developer makes changes to the API.
+2. Changes are pushed to the GitHub main branch.
+3. GitHub Actions automatically runs the automated tests.
+4. If all tests pass, Render deploys the updated application.
+5. A health check verifies that the deployed API is responding.
+
+### How to Trigger the Pipeline
+1. Open the project in Visual Studio Code.
+2. Make a code change.
+3. Save the changes.
+4. Run the following commands:
+
+   git add .
+   
+   git commit -m "Update API"
+   
+   git push origin main
+
+5. Open the GitHub repository and select Actions.
+6. Check the CI/CD workflow results.
+
+### Testing
+The project includes five automated tests covering:
+- Create task
+- Read tasks
+- Update task
+- Delete task
+- Task not found error
